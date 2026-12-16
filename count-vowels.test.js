@@ -8,12 +8,12 @@ const tests = [
   {
     name: "Тест #1",
     input: ["Interview"],
-    expected: "4",
+    expected: 4,
   },
   {
     name: "Тест #2",
     input: ["rhythm"],
-    expected: "0",
+    expected: 0,
   }
 ];
 

@@ -7,13 +7,13 @@ const solution = require(solutionFile);
 const tests = [
   {
     name: "Тест #1",
-    input: ["5"],
-    expected: "120",
+    input: [5],
+    expected: 120,
   },
   {
     name: "Тест #2",
-    input: ["0"],
-    expected: "1",
+    input: [0],
+    expected: 1,
   }
 ];
 

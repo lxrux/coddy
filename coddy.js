@@ -145,7 +145,7 @@ function extractDescription(html) {
   };
 }
 
-function extractTaskData(html) {
+function extractTaskData(html, statement) {
   const nextDataMatch = html.match(
     /<script\b(?=[^>]*\bid="__NEXT_DATA__")[^>]*>([\s\S]*?)<\/script\s*>/i
   );
@@ -179,6 +179,7 @@ function extractTaskData(html) {
     throw new Error('В данных Coddy не найдены тестовые примеры.');
   }
 
+  const returnsInteger = /(?:^|\n)Возвращает integer(?:\n|$)/i.test(statement);
   const examples = task.examples.map((example, index) => {
     if (
       !example
@@ -191,7 +192,11 @@ function extractTaskData(html) {
     return {
       name: `Тест #${index + 1}`,
       input: example.input,
-      expected: example.expected,
+      expected: returnsInteger
+        && typeof example.expected === 'string'
+        && /^-?\d+$/.test(example.expected)
+        ? Number(example.expected)
+        : example.expected,
     };
   });
 
@@ -291,7 +296,7 @@ async function main() {
 
   const html = await fetchPage(url, MAX_REDIRECTS);
   const { title, statement } = extractDescription(html);
-  const { starterCode, functionName, examples } = extractTaskData(html);
+  const { starterCode, functionName, examples } = extractTaskData(html, statement);
 
   fs.writeFileSync(
     solutionPath,
